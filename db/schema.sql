@@ -1,1 +1,15 @@
+DROP TABLE IF EXISTS tasks CASCADE;
+DROP TABLE IF EXISTS users;
 
+CREATE TABLE users(
+    id SERIAL PRIMARY KEY,
+    username TEXT UNIQUE NOT NULL,
+    password TEXT NOT NULL
+);
+
+CREATE TABLE tasks(
+    id SERIAL PRIMARY KEY,
+    title TEXT NOT NULL,
+    done boolean NOT NULL DEFAULT 'false',
+    user_id int NOT NULL REFERENCES users(id) ON DELETE CASCADE
+);
